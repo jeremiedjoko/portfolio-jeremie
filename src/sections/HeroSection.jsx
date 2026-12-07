@@ -65,7 +65,7 @@ export default function HeroSection() {
             top: 0,
             width: "130%",
             height: "100%",
-            left: "5%",
+            left: "13%",
             y: isMobile ? 0 : sceneY,
             opacity: isMobile ? 1 : heroOpacity,
             zIndex: 3,
