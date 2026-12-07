@@ -59,7 +59,22 @@ export default function ContactSection() {
           </>
         )}
         {isMobile && (
-          <div style={{ position: "absolute", top: 0, left: "50%", transform: "translateX(-50%)", width: "80%", height: 120, background: "radial-gradient(ellipse, rgba(124,58,237,0.2), transparent 70%)", pointerEvents: "none" }} />
+          <>
+            <motion.div
+              initial={{ opacity: 0.35, width: "6rem" }}
+              whileInView={{ opacity: 0.85, width: "10rem" }}
+              transition={{ delay: 0.2, duration: 0.9, ease: "easeInOut" }}
+              viewport={{ once: true }}
+              style={{ position: "absolute", top: 0, right: "50%", height: "9rem", background: "conic-gradient(from 70deg at center top, #7C3AED, transparent, transparent)", maskImage: "linear-gradient(to bottom, white, transparent)", pointerEvents: "none" }}
+            />
+            <motion.div
+              initial={{ opacity: 0.35, width: "6rem" }}
+              whileInView={{ opacity: 0.85, width: "10rem" }}
+              transition={{ delay: 0.2, duration: 0.9, ease: "easeInOut" }}
+              viewport={{ once: true }}
+              style={{ position: "absolute", top: 0, left: "50%", height: "9rem", background: "conic-gradient(from 290deg at center top, transparent, transparent, #7C3AED)", maskImage: "linear-gradient(to bottom, white, transparent)", pointerEvents: "none" }}
+            />
+          </>
         )}
         <motion.div
           initial={{ opacity: 0, y: 40 }}
