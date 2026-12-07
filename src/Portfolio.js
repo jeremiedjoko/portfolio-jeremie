@@ -1,7 +1,8 @@
 import React, { useState, useEffect } from "react";
-import { motion } from "framer-motion";
+import { AnimatePresence, MotionConfig, motion } from "framer-motion";
 import { useLang } from "./context/LangContext";
 import { t } from "./data/translations";
+import { usePrefersReducedMotion } from "./hooks/useMediaQuery";
 import HeroSection from "./sections/HeroSection";
 import AboutSection from "./sections/AboutSection";
 import ProjectsSection from "./sections/ProjectsSection";
@@ -11,6 +12,65 @@ import ExperienceSection from "./sections/ExperienceSection";
 import ContactSection from "./sections/ContactSection";
 import FooterSection from "./sections/FooterSection";
 import { colors } from "./styles/theme";
+
+const SECTION_IDS = ["hero", "about", "projects", "skills", "certifications", "experience", "contact"];
+
+function SectionRail() {
+  const { lang } = useLang();
+  const tr = t[lang];
+  const [activeId, setActiveId] = useState("hero");
+  const sections = [
+    { id: "hero", label: lang === "fr" ? "Accueil" : "Home" },
+    { id: "about", label: tr.nav.about },
+    { id: "projects", label: tr.nav.projects },
+    { id: "skills", label: tr.nav.skills },
+    { id: "certifications", label: tr.nav.certifications },
+    { id: "experience", label: tr.nav.experience },
+    { id: "contact", label: tr.nav.contact },
+  ];
+
+  useEffect(() => {
+    const positions = new Map();
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => positions.set(entry.target.id, {
+        visible: entry.isIntersecting,
+        top: entry.boundingClientRect.top,
+      }));
+      const center = window.innerHeight * 0.45;
+      const nearest = [...positions.entries()]
+        .filter(([, value]) => value.visible)
+        .sort((a, b) => Math.abs(a[1].top - center) - Math.abs(b[1].top - center))[0];
+      if (nearest) setActiveId(nearest[0]);
+    }, { rootMargin: "-35% 0px -50% 0px", threshold: 0 });
+
+    SECTION_IDS.forEach((id) => {
+      const section = document.getElementById(id);
+      if (section) observer.observe(section);
+    });
+    return () => observer.disconnect();
+  }, []);
+
+  return (
+    <nav className="pf-section-rail" aria-label={lang === "fr" ? "Navigation des sections" : "Section navigation"}>
+      {sections.map((section) => (
+        <a
+          key={section.id}
+          href={`#${section.id}`}
+          aria-label={section.label}
+          aria-current={activeId === section.id ? "location" : undefined}
+          title={section.label}
+          className="pf-section-rail-link"
+        >
+          <span className="pf-section-rail-label">{section.label}</span>
+          <span className="pf-section-rail-dot-wrap">
+            {activeId === section.id && <motion.span layoutId="pf-active-section" className="pf-section-rail-active" />}
+            <span className="pf-section-rail-dot" />
+          </span>
+        </a>
+      ))}
+    </nav>
+  );
+}
 
 function LangToggle() {
   const { lang, toggleLang } = useLang();
@@ -46,6 +106,7 @@ function LangToggle() {
 function Navbar() {
   const { lang } = useLang();
   const tr = t[lang];
+  const reduced = usePrefersReducedMotion();
   const [scrolled, setScrolled] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
   const NAV = [
@@ -109,7 +170,7 @@ function Navbar() {
           <LangToggle />
           <button
             type="button"
-            aria-label={menuOpen ? "Close menu" : "Open menu"}
+            aria-label={menuOpen ? (lang === "fr" ? "Fermer le menu" : "Close menu") : (lang === "fr" ? "Ouvrir le menu" : "Open menu")}
             aria-expanded={menuOpen}
             style={{ background: "none", border: "none", cursor: "pointer", padding: 6, display: "flex", flexDirection: "column", gap: 5 }}
             onClick={() => setMenuOpen(!menuOpen)}
@@ -137,8 +198,15 @@ function Navbar() {
         </div>
       </header>
 
+      <AnimatePresence>
       {menuOpen && (
-        <div
+        <motion.nav
+          className="pf-mobile-menu"
+          aria-label={tr.navbar.menuLabel || "Main navigation"}
+          initial={reduced ? false : { opacity: 0, y: -12, clipPath: "inset(0 0 100% 0)" }}
+          animate={{ opacity: 1, y: 0, clipPath: "inset(0 0 0% 0)" }}
+          exit={{ opacity: 0, y: -8, clipPath: "inset(0 0 100% 0)" }}
+          transition={{ duration: reduced ? 0 : 0.32, ease: [0.22, 1, 0.36, 1] }}
           style={{
             position: "fixed",
             top: 72,
@@ -159,32 +227,37 @@ function Navbar() {
             <a
               key={l.href}
               href={l.href}
-              style={{ fontSize: 16, color: "rgba(255,255,255,0.65)", textDecoration: "none" }}
+              className="pf-mobile-link"
+              style={{ fontSize: 16, color: "rgba(241,248,243,0.82)", textDecoration: "none" }}
               onClick={() => setMenuOpen(false)}
             >
               {l.label}
             </a>
           ))}
-        </div>
+        </motion.nav>
       )}
+      </AnimatePresence>
     </>
   );
 }
 
 export default function Portfolio() {
   return (
-    <div style={{ background: colors.bg, minHeight: "100vh" }}>
-      <Navbar />
-      <main>
-        <HeroSection />
-        <AboutSection />
-        <ProjectsSection />
-        <SkillsSection />
-        <CertificationsSection />
-        <ExperienceSection />
-        <ContactSection />
-      </main>
-      <FooterSection />
-    </div>
+    <MotionConfig reducedMotion="user">
+      <div style={{ background: colors.bg, minHeight: "100vh" }}>
+        <Navbar />
+        <SectionRail />
+        <main>
+          <HeroSection />
+          <AboutSection />
+          <ProjectsSection />
+          <SkillsSection />
+          <CertificationsSection />
+          <ExperienceSection />
+          <ContactSection />
+        </main>
+        <FooterSection />
+      </div>
+    </MotionConfig>
   );
 }

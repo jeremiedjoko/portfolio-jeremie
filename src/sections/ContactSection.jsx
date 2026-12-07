@@ -61,7 +61,6 @@ export default function ContactSection() {
         {isMobile && (
           <div style={{ position: "absolute", top: 0, left: "50%", transform: "translateX(-50%)", width: "80%", height: 120, background: "radial-gradient(ellipse, rgba(124,58,237,0.2), transparent 70%)", pointerEvents: "none" }} />
         )}
-
         <motion.div
           initial={{ opacity: 0, y: 40 }}
           whileInView={{ opacity: 1, y: 0 }}
@@ -69,7 +68,7 @@ export default function ContactSection() {
           viewport={{ once: true }}
           style={{ position: "relative", zIndex: 10, textAlign: "center", padding: `0 clamp(20px, 5vw, 48px) ${isMobile ? 24 : 40}px` }}
         >
-          <p className="pf-section-label" style={{ color: "rgba(167,139,250,0.75)" }}>{tr.label}</p>
+          <p className="pf-section-label" style={{ color: colors.accent }}>{tr.label}</p>
           <h2 className="pf-section-title" style={{ fontSize: "clamp(1.8rem, 3.5vw, 2.8rem)" }}>
             {tr.title1} <span>{tr.title2}</span>
           </h2>
@@ -85,7 +84,7 @@ export default function ContactSection() {
             transition={{ duration: 0.7 }}
             className="pf-contact-panel"
           >
-            <p className="pf-form-label" style={{ color: "rgba(167,139,250,0.6)", marginBottom: 24 }}>{tr.coordLabel}</p>
+            <p className="pf-form-label" style={{ color: colors.accent, marginBottom: 24 }}>{tr.coordLabel}</p>
             {tr.fields.map((c) => (
               <div key={c.label} style={{ marginBottom: 20 }}>
                 <p className="pf-form-label">{c.label}</p>
@@ -106,20 +105,20 @@ export default function ContactSection() {
             transition={{ duration: 0.7, delay: 0.15 }}
             className="pf-contact-panel"
           >
-            <p className="pf-form-label" style={{ color: "rgba(124,58,237,0.6)", marginBottom: 24 }}>{tr.formLabel}</p>
+            <p className="pf-form-label" style={{ color: colors.accent, marginBottom: 24 }}>{tr.formLabel}</p>
             <form ref={form} onSubmit={sendEmail} style={{ display: "flex", flexDirection: "column", gap: 12 }}>
               {[
                 { name: "from_name", label: tr.name, type: "text", placeholder: tr.namePh },
                 { name: "reply_to", label: tr.email, type: "email", placeholder: tr.emailPh },
               ].map((f) => (
                 <div key={f.name}>
-                  <label className="pf-form-label" style={{ display: "block", marginBottom: 6 }}>{f.label}</label>
-                  <input name={f.name} type={f.type} required placeholder={f.placeholder} className="pf-input" />
+                  <label htmlFor={f.name} className="pf-form-label" style={{ display: "block", marginBottom: 6 }}>{f.label}</label>
+                  <input id={f.name} name={f.name} type={f.type} required placeholder={f.placeholder} className="pf-input" />
                 </div>
               ))}
               <div>
-                <label className="pf-form-label" style={{ display: "block", marginBottom: 6 }}>{tr.message}</label>
-                <textarea name="message" required rows={4} placeholder={tr.messagePh} className="pf-input pf-textarea" />
+                <label htmlFor="message" className="pf-form-label" style={{ display: "block", marginBottom: 6 }}>{tr.message}</label>
+                <textarea id="message" name="message" required rows={4} placeholder={tr.messagePh} className="pf-input pf-textarea" />
               </div>
               <motion.button type="submit" className="pf-btn pf-btn-primary" style={{ width: "100%", marginTop: 4 }} whileTap={{ scale: 0.98 }}>
                 {tr.send}

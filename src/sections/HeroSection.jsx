@@ -1,8 +1,5 @@
-import React, { useEffect, useState, useRef, lazy, Suspense } from "react";
-import { motion } from "framer-motion";
-import { Spotlight } from "../components/ui/Spotlight";
-import { ElegantShape } from "../components/ui/ElegantShape";
-import { FloatingTechChips } from "../components/ui/FloatingTechChips";
+import React, { useRef, lazy, Suspense } from "react";
+import { motion, useScroll, useSpring, useTransform } from "framer-motion";
 import { useLang } from "../context/LangContext";
 import { t } from "../data/translations";
 import { PROFILE } from "../data/portfolioData";
@@ -29,17 +26,20 @@ export default function HeroSection() {
   const isMobile = useIsMobile();
   const reduced = usePrefersReducedMotion();
   const heroRef = useRef(null);
-  const [scrollY, setScrollY] = useState(0);
-
-  useEffect(() => {
-    if (isMobile) return;
-    const fn = () => setScrollY(window.scrollY);
-    window.addEventListener("scroll", fn, { passive: true });
-    return () => window.removeEventListener("scroll", fn);
-  }, [isMobile]);
-
-  const fadeOut = isMobile ? 1 : Math.max(0, 1 - scrollY / 500);
-  const parallax = (isMobile || reduced) ? 0 : scrollY * 0.22;
+  const { scrollYProgress } = useScroll({
+    target: heroRef,
+    offset: ["start start", "end start"],
+  });
+  const smoothProgress = useSpring(scrollYProgress, {
+    stiffness: 100,
+    damping: 28,
+    restDelta: 0.001,
+  });
+  const progress = reduced ? scrollYProgress : smoothProgress;
+  const heroOpacity = useTransform(progress, [0, 0.52], [1, 0]);
+  const sceneY = useTransform(progress, [0, 1], [0, 38]);
+  const copyY = useTransform(progress, [0, 1], [0, -19]);
+  const scrollCueOpacity = useTransform(progress, [0, 0.52], [0.5, 0]);
 
   return (
     <section
@@ -48,7 +48,7 @@ export default function HeroSection() {
       className="pf-hero"
       style={{
         position: "relative",
-        minHeight: isMobile ? "auto" : "110vh",
+        minHeight: isMobile ? "auto" : "100vh",
         background: colors.bg,
         overflow: "hidden",
         display: "block",
@@ -56,39 +56,21 @@ export default function HeroSection() {
         paddingBottom: isMobile ? 48 : 0,
       }}
     >
-      <div
-        style={{
-          position: "absolute",
-          inset: 0,
-          background: `radial-gradient(ellipse 70% 60% at ${isMobile ? "50%" : "38%"} 50%, rgba(124,58,237,0.08), transparent)`,
-          pointerEvents: "none",
-        }}
-      />
-
-      {!isMobile && !reduced && (
-        <div style={{ position: "absolute", inset: 0, overflow: "hidden", pointerEvents: "none" }}>
-          <ElegantShape delay={0.3} width={500} height={110} rotate={12} gradient="rgba(124,58,237,0.1)" color="rgba(124,58,237,0.18)" style={{ position: "absolute", left: "-6%", top: "15%" }} />
-          <ElegantShape delay={0.5} width={340} height={80} rotate={-10} gradient="rgba(110,231,247,0.08)" color="rgba(110,231,247,0.15)" style={{ position: "absolute", right: "-3%", top: "68%" }} />
-        </div>
-      )}
-
-      {!isMobile && <Spotlight size={240} />}
-      {!isMobile && <FloatingTechChips containerRef={heroRef} />}
-
       {/* 3D robot: desktop only */}
       {!isMobile && (
-        <div
+        <motion.div
           className="pf-hero-robot"
           style={{
             position: "absolute",
-            left: 0,
             top: 0,
-            width: "150%",
+            width: "130%",
             height: "100%",
-            transform: `translateY(${parallax * 0.2}px)`,
-            opacity: fadeOut,
+            left: "5%",
+            y: isMobile ? 0 : sceneY,
+            opacity: isMobile ? 1 : heroOpacity,
             zIndex: 3,
             pointerEvents: "auto",
+            filter: "saturate(0.82)",
           }}
         >
           <Suspense
@@ -100,7 +82,7 @@ export default function HeroSection() {
           >
             <SplineScene scene="https://prod.spline.design/kZDDjO5HuC9GJUM2/scene.splinecode" />
           </Suspense>
-        </div>
+        </motion.div>
       )}
 
       <div
@@ -111,7 +93,7 @@ export default function HeroSection() {
           right: 0,
           height: 100,
           zIndex: 2,
-          background: "linear-gradient(0deg, #030712, transparent)",
+          background: `linear-gradient(0deg, ${colors.bg}, transparent)`,
           pointerEvents: "none",
         }}
       />
@@ -127,28 +109,24 @@ export default function HeroSection() {
           margin: 0,
           paddingLeft: "clamp(20px, 5vw, 56px)",
           paddingRight: isMobile ? "clamp(20px, 5vw, 56px)" : 0,
-          opacity: fadeOut,
-          transform: `translateY(${-parallax * 0.1}px)`,
+          opacity: isMobile ? 1 : heroOpacity,
+          y: isMobile ? 0 : copyY,
           pointerEvents: "none",
-          minHeight: isMobile ? undefined : "calc(110vh - 72px)",
+          minHeight: isMobile ? undefined : "calc(100vh - 72px)",
+          paddingBottom: isMobile ? 0 : 104,
           display: "flex",
           flexDirection: "column",
           justifyContent: "center",
-          filter: "drop-shadow(0 4px 24px rgba(3,7,18,0.9)) drop-shadow(0 0 12px rgba(3,7,18,0.8))",
+          filter: "drop-shadow(0 2px 10px rgba(24,39,75,0.08))",
         }}
       >
         <div className="pf-hero-copy">
-          <motion.div variants={fade(0, reduced)} style={{ display: "inline-flex", alignItems: "center", gap: 8, padding: "5px 14px", borderRadius: 100, background: "rgba(255,255,255,0.05)", border: "1px solid rgba(255,255,255,0.1)", fontSize: 11, color: "rgba(255,255,255,0.55)", letterSpacing: 0.8, marginBottom: 24 }}>
-            <span style={{ width: 6, height: 6, borderRadius: "50%", background: colors.green, boxShadow: `0 0 8px ${colors.green}` }} className={reduced ? "" : "pf-pulse-dot"} />
-            {tr.badge}
-          </motion.div>
-
-          <motion.div variants={fade(1, reduced)} className="pf-hero-title-wrap" style={{ marginBottom: 20 }}>
+          <motion.div variants={fade(0, reduced)} className="pf-hero-title-wrap" style={{ marginBottom: 20 }}>
             <h1 className="pf-hero-title">
               <span className="pf-hero-title-line pf-hero-title-line--primary">{tr.titleLine1}</span>
               <span className="pf-hero-title-line pf-hero-title-line--accent">{tr.titleLine2}</span>
             </h1>
-            <p style={{ fontSize: 12, color: "rgba(110,231,247,0.85)", marginTop: 8, letterSpacing: 1, textTransform: "uppercase", fontWeight: 600 }}>{tr.role}</p>
+            <p style={{ fontSize: 12, color: colors.accent, marginTop: 8, letterSpacing: 1, textTransform: "uppercase", fontWeight: 600 }}>{tr.role}</p>
           </motion.div>
 
           <motion.p variants={fade(2, reduced)} className="pf-hero-desc">
@@ -209,7 +187,7 @@ export default function HeroSection() {
             left: "50%",
             transform: "translateX(-50%)",
             zIndex: 3,
-            opacity: fadeOut * 0.5,
+            opacity: scrollCueOpacity,
             display: "flex",
             flexDirection: "column",
             alignItems: "center",

@@ -1,5 +1,5 @@
 import React, { useRef, useState, useEffect } from "react";
-import { motion } from "framer-motion";
+import { AnimatePresence, motion, useMotionValue, useSpring } from "framer-motion";
 import { ExternalLink } from "lucide-react";
 import { PROJECTS } from "../data/portfolioData";
 import { useLang } from "../context/LangContext";
@@ -7,6 +7,7 @@ import { t } from "../data/translations";
 import { colors, fonts, layout } from "../styles/theme";
 import { useProjectViews } from "../hooks/useProjectViews";
 import { Eye } from "lucide-react";
+import { usePrefersReducedMotion } from "../hooks/useMediaQuery";
 
 function useInView(threshold = 0.05) {
   const ref = useRef();
@@ -21,18 +22,43 @@ function useInView(threshold = 0.05) {
 
 function ProjectCard({ project, index, tr, inView }) {
   const views = useProjectViews(project.id);
+  const reduced = usePrefersReducedMotion();
+  const rawRotateX = useMotionValue(0);
+  const rawRotateY = useMotionValue(0);
+  const rotateX = useSpring(rawRotateX, { stiffness: 180, damping: 20, mass: 0.45 });
+  const rotateY = useSpring(rawRotateY, { stiffness: 180, damping: 20, mass: 0.45 });
+
+  const handlePointerMove = (event) => {
+    if (reduced || event.pointerType !== "mouse") return;
+    const bounds = event.currentTarget.getBoundingClientRect();
+    const x = (event.clientX - bounds.left) / bounds.width;
+    const y = (event.clientY - bounds.top) / bounds.height;
+    rawRotateX.set((0.5 - y) * 7);
+    rawRotateY.set((x - 0.5) * 7);
+  };
+
+  const resetTilt = () => {
+    rawRotateX.set(0);
+    rawRotateY.set(0);
+  };
 
   return (
     <motion.article
+      layout
       initial={{ opacity: 0, y: 36 }}
       animate={inView ? { opacity: 1, y: 0 } : {}}
+      exit={{ opacity: 0, y: 14, scale: 0.98 }}
       transition={{ duration: 0.6, delay: (index % 3) * 0.08 }}
+      whileHover={{ y: -7, scale: 1.012, transition: { type: "spring", stiffness: 300, damping: 24 } }}
+      whileTap={{ scale: 0.995 }}
+      onPointerMove={handlePointerMove}
+      onPointerLeave={resetTilt}
       className="pf-project-card"
-      style={{ borderColor: "rgba(255,255,255,0.07)" }}
+      style={{ borderColor: "rgba(255,255,255,0.07)", rotateX, rotateY, transformPerspective: 1200 }}
     >
       <div
         style={{
-          height: 160,
+          height: 204,
           position: "relative",
           overflow: "hidden",
           background: `linear-gradient(135deg, ${project.accent}22, ${colors.bgElevated})`,
@@ -45,7 +71,11 @@ function ProjectCard({ project, index, tr, inView }) {
             background: `radial-gradient(circle at 30% 40%, ${project.accent}30, transparent 65%)`,
           }}
         />
-        <div style={{ position: "absolute", inset: 0, background: "linear-gradient(180deg, transparent 30%, rgba(3,7,18,0.95) 100%)" }} />
+        <div style={{ position: "absolute", inset: 0, background: "linear-gradient(180deg, transparent 24%, rgba(3,7,18,0.92) 100%)" }} />
+        <div className="pf-project-art" style={{ "--project-accent": project.accent }} aria-hidden="true">
+          <span className="pf-project-art-mark">{String(index + 1).padStart(2, "0")}</span>
+          <span className="pf-project-art-index">{project.category}</span>
+        </div>
         {project.highlight && (
           <span className="pf-badge" style={{ position: "absolute", top: 12, left: 12 }}>{tr.featured}</span>
         )}
@@ -91,7 +121,7 @@ function ProjectCard({ project, index, tr, inView }) {
         <h3 style={{ fontFamily: fonts.body, fontWeight: 700, fontSize: 15, color: "#fff", lineHeight: 1.35, marginBottom: 4, letterSpacing: "-0.3px" }}>
           {project.title}
         </h3>
-        <p style={{ fontSize: 11, color: "rgba(255,255,255,0.3)", marginBottom: 14 }}>{project.subtitle}</p>
+        <p className="pf-project-subtitle" style={{ fontSize: 11, color: "rgba(23,32,51,0.62)", marginBottom: 14 }}>{project.subtitle}</p>
 
         <div style={{ display: "flex", flexDirection: "column", gap: 10, marginBottom: 16, flex: 1 }}>
           {[
@@ -100,8 +130,8 @@ function ProjectCard({ project, index, tr, inView }) {
             { label: tr.result, text: project.result },
           ].map((row) => (
             <div key={row.label}>
-              <p style={{ fontSize: 10, letterSpacing: 1.2, textTransform: "uppercase", color: project.accent, marginBottom: 3, fontWeight: 600 }}>{row.label}</p>
-              <p style={{ fontSize: 12, color: "rgba(255,255,255,0.42)", lineHeight: 1.65 }}>{row.text}</p>
+              <p className="pf-project-row-label" style={{ fontSize: 10, letterSpacing: 1.2, textTransform: "uppercase", color: project.accent, marginBottom: 3, fontWeight: 600 }}>{row.label}</p>
+              <p className="pf-project-row-text" style={{ fontSize: 12, color: "rgba(23,32,51,0.7)", lineHeight: 1.65 }}>{row.text}</p>
             </div>
           ))}
         </div>
@@ -154,9 +184,11 @@ export default function ProjectsSection() {
         </motion.div>
 
         <div ref={ref} className="pf-projects-grid">
-          {visible.map((p, i) => (
-            <ProjectCard key={p.id} project={p} index={i} tr={tr} inView={inView} />
-          ))}
+          <AnimatePresence initial={false} mode="popLayout">
+            {visible.map((p, i) => (
+              <ProjectCard key={p.id} project={p} index={i} tr={tr} inView={inView} />
+            ))}
+          </AnimatePresence>
         </div>
 
         <div style={{ textAlign: "center", marginTop: 36 }}>

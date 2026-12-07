@@ -64,6 +64,8 @@ export default function CertificationsSection() {
                 initial={{ opacity: 0, y: 20 }}
                 animate={inView ? { opacity: 1, y: 0 } : {}}
                 transition={{ duration: 0.5, delay: (i % 6) * 0.05 }}
+                whileHover={{ y: -4, borderColor: `${accent}70`, transition: { duration: 0.25 } }}
+                className="pf-cert-card"
                 style={{
                   border: "1px solid rgba(255,255,255,0.08)",
                   borderRadius: 12,
