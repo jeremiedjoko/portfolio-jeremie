@@ -307,6 +307,12 @@ button {
   -webkit-text-fill-color: transparent;
   background-clip: text;
 }
+.pf-hero-title-inline-accent {
+  background: linear-gradient(100deg, var(--pf-accent-light) 0%, var(--pf-accent) 50%, var(--pf-cyan) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
 .pf-hero-actions {
   pointer-events: auto;
 }

@@ -124,7 +124,11 @@ export default function HeroSection() {
           <motion.div variants={fade(0, reduced)} className="pf-hero-title-wrap" style={{ marginBottom: 20 }}>
             <h1 className="pf-hero-title">
               <span className="pf-hero-title-line pf-hero-title-line--primary">{tr.titleLine1}</span>
-              <span className="pf-hero-title-line pf-hero-title-line--accent">{tr.titleLine2}</span>
+              <span className="pf-hero-title-line pf-hero-title-line--mixed">
+                <span className="pf-hero-title-line--primary">{tr.titleLine2}</span>{" "}
+                <span className="pf-hero-title-inline-accent">{tr.titleInlineAccent}</span>
+              </span>
+              <span className="pf-hero-title-line pf-hero-title-line--accent">{tr.titleLine3}</span>
             </h1>
             <p style={{ fontSize: 12, color: colors.accent, marginTop: 8, letterSpacing: 1, textTransform: "uppercase", fontWeight: 600 }}>{tr.role}</p>
           </motion.div>

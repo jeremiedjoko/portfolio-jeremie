@@ -5,8 +5,10 @@ export const t = {
 
     hero: {
       badge: "Open to internships & opportunities",
-      titleLine1: "& Computer Security",
-      titleLine2: "Web Development",
+      titleLine1: "Computer",
+      titleLine2: "Security",
+      titleInlineAccent: "& Web",
+      titleLine3: "Development",
       name: "Jérémie Landry Djoko",
       role: "Cybersecurity Analyst · Blue Team & Red Team",
       desc: "I design intrusion detection systems and build web products that hold up in the real world. From Suricata deployments at the Port of Cotonou to React interfaces you actually want to use, I ship work that is secure, clear, and built to last.",
@@ -133,8 +135,10 @@ export const t = {
 
     hero: {
       badge: "Disponible pour stage et opportunités",
-      titleLine1: "& Sécurité Informatique",
-      titleLine2: "Développement Web",
+      titleLine1: "Sécurité",
+      titleLine2: "Informatique",
+      titleInlineAccent: "&",
+      titleLine3: "Développement Web",
       name: "Jérémie Landry Djoko",
       role: "Analyste Cyber-sécurité · Blue Team & Red Team",
       desc: "Je conçois des systèmes de détection d'intrusion et des applications web solides. Du déploiement Suricata au Port Autonome de Cotonou aux interfaces React soignées, je livre du travail sécurisé, clair et durable.",
