@@ -676,7 +676,7 @@ button {
   }
   .pf-hero-title-wrap { width: 100%; max-width: 100%; text-align: left; }
   .pf-hero-title-line { display: block; width: 100%; min-width: 0; text-align: left; text-indent: 0; white-space: nowrap; text-wrap: initial; }
-  .pf-hero-title--fr { font-size: clamp(1.25rem, 6vw, 1.8rem); }
+  .pf-hero-title--fr { font-size: clamp(1.1rem, 5.4vw, 1.7rem); }
   /* Buttons: first two side-by-side, third full width */
   .pf-hero-actions {
     display: grid !important;
