@@ -122,13 +122,13 @@ export default function HeroSection() {
       >
         <div className="pf-hero-copy">
           <motion.div variants={fade(0, reduced)} className="pf-hero-title-wrap" style={{ marginBottom: 20 }}>
-            <h1 className="pf-hero-title">
-              <span className="pf-hero-title-line pf-hero-title-line--primary">{tr.titleLine1}</span>
-              <span className="pf-hero-title-line pf-hero-title-line--mixed">
+            <h1 className={`pf-hero-title${lang === "fr" ? " pf-hero-title--fr" : ""}`}>
+              <span className="pf-hero-title-line pf-hero-title-line--primary" style={{ whiteSpace: "nowrap" }}>{tr.titleLine1}</span>
+              <span className="pf-hero-title-line pf-hero-title-line--mixed" style={{ whiteSpace: "nowrap" }}>
                 {tr.titleLine2 && <><span className="pf-hero-title-line--primary">{tr.titleLine2}</span>{" "}</>}
                 <span className="pf-hero-title-inline-accent">{tr.titleInlineAccent}</span>
               </span>
-              <span className="pf-hero-title-line pf-hero-title-line--accent">{tr.titleLine3}</span>
+              {tr.titleLine3 && <span className="pf-hero-title-line pf-hero-title-line--accent" style={{ whiteSpace: "nowrap" }}>{tr.titleLine3}</span>}
             </h1>
             <p style={{ fontSize: 12, color: colors.accent, marginTop: 8, letterSpacing: 1, textTransform: "uppercase", fontWeight: 600 }}>{tr.role}</p>
           </motion.div>
