@@ -14,9 +14,12 @@ export function useProjectViews(projectId: string) {
     let cancelled = false;
 
     fetch(`/api/views/${projectId}`, { method: "POST" })
-      .then((res) => res.json())
+      .then((res) => {
+        if (!res.ok) throw new Error("Compteur indisponible.");
+        return res.json();
+      })
       .then((data: ViewsResponse) => {
-        if (!cancelled) setCount(data.count);
+        if (!cancelled) setCount(Number.isFinite(data.count) ? data.count : null);
       })
       .catch(() => {
         if (!cancelled) setCount(null);

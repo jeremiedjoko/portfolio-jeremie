@@ -23,10 +23,21 @@ export default function ContactSection() {
   const isMobile = useIsMobile();
   const form = useRef();
   const [status, setStatus] = useState("");
+  const [isSending, setIsSending] = useState(false);
   const [ref, inView] = useInView(0.1);
 
   const sendEmail = (e) => {
     e.preventDefault();
+    if (isSending || !form.current) return;
+
+    const formData = new FormData(form.current);
+    if (String(formData.get("website") || "").trim()) {
+      form.current.reset();
+      setStatus(tr.success);
+      return;
+    }
+
+    setIsSending(true);
     setStatus(tr.sending);
     emailjs
       .sendForm("service_i81kced", "template_m4eluzk", form.current, "-L2XTDmSnie6p6MFc")
@@ -34,7 +45,8 @@ export default function ContactSection() {
         setStatus(tr.success);
         form.current.reset();
       })
-      .catch(() => setStatus(tr.error));
+      .catch(() => setStatus(tr.error))
+      .finally(() => setIsSending(false));
   };
 
   return (
@@ -121,25 +133,33 @@ export default function ContactSection() {
             className="pf-contact-panel"
           >
             <p className="pf-form-label" style={{ color: colors.accent, marginBottom: 24 }}>{tr.formLabel}</p>
-            <form ref={form} onSubmit={sendEmail} style={{ display: "flex", flexDirection: "column", gap: 12 }}>
+            <form ref={form} onSubmit={sendEmail} aria-busy={isSending} style={{ display: "flex", flexDirection: "column", gap: 12 }}>
+              <input
+                type="text"
+                name="website"
+                tabIndex={-1}
+                autoComplete="off"
+                aria-hidden="true"
+                style={{ position: "absolute", width: 1, height: 1, padding: 0, margin: -1, overflow: "hidden", clip: "rect(0, 0, 0, 0)", whiteSpace: "nowrap", border: 0 }}
+              />
               {[
                 { name: "from_name", label: tr.name, type: "text", placeholder: tr.namePh },
                 { name: "reply_to", label: tr.email, type: "email", placeholder: tr.emailPh },
               ].map((f) => (
                 <div key={f.name}>
                   <label htmlFor={f.name} className="pf-form-label" style={{ display: "block", marginBottom: 6 }}>{f.label}</label>
-                  <input id={f.name} name={f.name} type={f.type} required placeholder={f.placeholder} className="pf-input" />
+                  <input id={f.name} name={f.name} type={f.type} required maxLength={f.name === "reply_to" ? 254 : 120} autoComplete={f.name === "reply_to" ? "email" : "name"} placeholder={f.placeholder} className="pf-input" />
                 </div>
               ))}
               <div>
                 <label htmlFor="message" className="pf-form-label" style={{ display: "block", marginBottom: 6 }}>{tr.message}</label>
-                <textarea id="message" name="message" required rows={4} placeholder={tr.messagePh} className="pf-input pf-textarea" />
+                <textarea id="message" name="message" required maxLength={5000} rows={4} placeholder={tr.messagePh} className="pf-input pf-textarea" />
               </div>
-              <motion.button type="submit" className="pf-btn pf-btn-primary" style={{ width: "100%", marginTop: 4 }} whileTap={{ scale: 0.98 }}>
+              <motion.button type="submit" disabled={isSending} className="pf-btn pf-btn-primary" style={{ width: "100%", marginTop: 4 }} whileTap={{ scale: 0.98 }}>
                 {tr.send}
               </motion.button>
               {status && (
-                <p style={{ fontSize: 12, textAlign: "center", color: status === tr.success ? colors.green : "#f87171", marginTop: 4 }}>
+                <p role="status" aria-live="polite" aria-atomic="true" style={{ fontSize: 12, textAlign: "center", color: status === tr.success ? colors.green : "#f87171", marginTop: 4 }}>
                   {status}
                 </p>
               )}
