@@ -657,13 +657,16 @@ button {
   }
   /* Title fits on 2 lines on small screens */
   .pf-hero-title {
-    font-size: clamp(1.4rem, 6.4vw, 1.75rem);
+    width: 100%;
+    max-width: 100%;
+    font-size: clamp(1.25rem, 5.8vw, 1.55rem);
     letter-spacing: -1px;
     line-height: 1.12;
     text-align: center;
     text-wrap: balance;
   }
-  .pf-hero-title-wrap { text-align: center; }
+  .pf-hero-title-wrap { width: 100%; max-width: 100%; text-align: center; }
+  .pf-hero-title-line { width: 100%; text-wrap: balance; }
   /* Buttons: first two side-by-side, third full width */
   .pf-hero-actions {
     display: grid !important;
