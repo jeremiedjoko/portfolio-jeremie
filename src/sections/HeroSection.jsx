@@ -125,7 +125,7 @@ export default function HeroSection() {
             <h1 className="pf-hero-title">
               <span className="pf-hero-title-line pf-hero-title-line--primary">{tr.titleLine1}</span>
               <span className="pf-hero-title-line pf-hero-title-line--mixed">
-                <span className="pf-hero-title-line--primary">{tr.titleLine2}</span>{" "}
+                {tr.titleLine2 && <><span className="pf-hero-title-line--primary">{tr.titleLine2}</span>{" "}</>}
                 <span className="pf-hero-title-inline-accent">{tr.titleInlineAccent}</span>
               </span>
               <span className="pf-hero-title-line pf-hero-title-line--accent">{tr.titleLine3}</span>

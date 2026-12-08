@@ -135,10 +135,10 @@ export const t = {
 
     hero: {
       badge: "Disponible pour stage et opportunités",
-      titleLine1: "Sécurité",
-      titleLine2: "Informatique",
-      titleInlineAccent: "&",
-      titleLine3: "Développement Web",
+      titleLine1: "Cybersécurité",
+      titleLine2: "",
+      titleInlineAccent: "& Développement",
+      titleLine3: "Web",
       name: "Jérémie Landry Djoko",
       role: "Analyste Cyber-sécurité · Blue Team & Red Team",
       desc: "Je conçois des systèmes de détection d'intrusion et des applications web solides. Du déploiement Suricata au Port Autonome de Cotonou aux interfaces React soignées, je livre du travail sécurisé, clair et durable.",

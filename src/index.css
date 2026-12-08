@@ -668,7 +668,7 @@ button {
     align-items: stretch;
     width: 100%;
     max-width: 100%;
-    font-size: clamp(1.65rem, 7.2vw, 2rem);
+    font-size: clamp(1.8rem, 8.8vw, 2.4rem);
     letter-spacing: -0.055em;
     line-height: 1.12;
     text-align: left;
