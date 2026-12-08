@@ -660,7 +660,10 @@ button {
     font-size: clamp(1.65rem, 7.5vw, 2rem);
     letter-spacing: -1px;
     line-height: 1.12;
+    text-align: center;
+    text-wrap: balance;
   }
+  .pf-hero-title-wrap { text-align: center; }
   /* Buttons: first two side-by-side, third full width */
   .pf-hero-actions {
     display: grid !important;
@@ -864,7 +867,7 @@ a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visib
 .pf-badge { color: #fff; background: rgba(124,58,237,.9); border-color: rgba(255,255,255,.18); }
 .pf-header .pf-logo-text > div:first-child { color: var(--pf-ink) !important; }
 .pf-header .pf-logo-text > div:last-child { color: var(--pf-muted) !important; }
-.pf-nav-mobile-row button span { background: var(--pf-ink) !important; }
+.pf-nav-mobile-row .pf-menu-toggle span { background: var(--pf-ink) !important; }
 .pf-mobile-menu { background: rgba(3,7,18,.98) !important; border-color: var(--pf-line) !important; }
 .pf-mobile-menu .pf-mobile-link { color: var(--pf-ink) !important; }
 .pf-about-grid > div:nth-child(2) span:first-child { color: var(--pf-muted) !important; }

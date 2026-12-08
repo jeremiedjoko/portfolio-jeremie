@@ -78,6 +78,7 @@ function LangToggle() {
   return (
     <motion.button
       type="button"
+      className="pf-language-toggle"
       onClick={toggleLang}
       aria-label={isFR ? "Switch to English" : "Passer en français"}
       whileTap={{ scale: 0.97 }}
@@ -170,6 +171,7 @@ function Navbar() {
           <LangToggle />
           <button
             type="button"
+            className="pf-menu-toggle"
             aria-label={menuOpen ? (lang === "fr" ? "Fermer le menu" : "Close menu") : (lang === "fr" ? "Ouvrir le menu" : "Open menu")}
             aria-expanded={menuOpen}
             style={{ background: "none", border: "none", cursor: "pointer", padding: 6, display: "flex", flexDirection: "column", gap: 5 }}
