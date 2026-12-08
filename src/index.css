@@ -758,6 +758,9 @@ button {
   .pf-hero {
     min-height: 100vh;
   }
+  .pf-hero-title--fr {
+    font-size: clamp(2.3rem, 3.15vw, 3.3rem);
+  }
   .pf-hero-content {
     text-align: left;
     align-items: flex-start;
@@ -836,7 +839,7 @@ a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visib
 .pf-hero-title-line--primary { color: var(--pf-ink); }
 .pf-hero-title-line--accent {
   width: fit-content;
-  margin-left: clamp(20px, 3vw, 40px);
+  margin-left: 0;
   background: linear-gradient(90deg, #a855f7 0%, #7c3aed 60%, #6d28d9 100%);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
