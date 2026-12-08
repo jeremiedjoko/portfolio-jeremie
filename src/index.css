@@ -657,7 +657,7 @@ button {
   }
   /* Title fits on 2 lines on small screens */
   .pf-hero-title {
-    font-size: clamp(1.65rem, 7.5vw, 2rem);
+    font-size: clamp(1.4rem, 6.4vw, 1.75rem);
     letter-spacing: -1px;
     line-height: 1.12;
     text-align: center;
